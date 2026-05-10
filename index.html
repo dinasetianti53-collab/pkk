@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PKWU Interaktif - Kelas XI SMK</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="logo">
+            <i class="fas fa-rocket"></i>
+            <h2>PKWU XI</h2>
+        </div>
+        <ul>
+            <li><a href="#home" class="active"><i class="fas fa-home"></i> Beranda</a></li>
+            <li class="dropdown">
+                <a href="javascript:void(0)" class="dropdown-btn"><i class="fas fa-book"></i> Materi Pembelajaran <i class="fas fa-chevron-down" style="margin-left: auto; font-size: 0.8rem;"></i></a>
+                <div class="dropdown-container">
+                    <div style="padding: 10px; font-weight: bold; color: #10b981;">Semester 1</div>
+                    <a href="modules/bab.html?id=sem1_1">Bab 1: Wirausaha</a>
+                    <a href="modules/bab.html?id=sem1_2">Bab 2: Peluang Usaha</a>
+                    <a href="modules/bab.html?id=sem1_3">Bab 3: Desain & Kemasan Produk</a>
+                    <div style="padding: 10px; font-weight: bold; color: #10b981;">Semester 2</div>
+                    <a href="modules/bab.html?id=sem2_1">Bab 1: Hak Kekayaan Intelektual (HAKI)</a>
+                    <a href="modules/bab.html?id=sem2_2">Bab 2: Proses Kerja Prototype</a>
+                </div>
+            </li>
+            <li class="dropdown">
+                <a href="javascript:void(0)" class="dropdown-btn">
+                    <i class="fas fa-play-circle"></i> Video Pembelajaran
+                    <i class="fas fa-chevron-down" style="margin-left: auto; font-size: 0.8rem;"></i>
+                </a>
+                <div class="dropdown-container">
+                    <div style="padding: 10px; font-weight: bold; color: #10b981;">Semester 1</div>
+                    <a href="modules/media.html?id=sem1_1">Video Bab 1: Wirausaha</a>
+                    <a href="modules/media.html?id=sem1_2">Video Bab 2: Peluang Usaha</a>
+                    <a href="modules/media.html?id=sem1_3">Video Bab 3: Desain & Kemasan</a>
+                    <div style="padding: 10px; font-weight: bold; color: #10b981;">Semester 2</div>
+                    <a href="modules/media.html?id=sem2_1">Video Bab 1: HAKI</a>
+                    <a href="modules/media.html?id=sem2_2">Video Bab 2: Proses Kerja Prototype</a>
+                </div>
+            </li>
+            <li><a href="quiz.html"><i class="fas fa-edit"></i> Latihan Soal Mandiri</a></li>
+        </ul>
+        <div class="progress-bar">
+            <div class="progress" id="overallProgress"></div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header hero-section" id="home">
+            <div class="hero-content">
+                <p class="greeting-tag">Halo, Calon Wirausahawan Muda!</p>
+                <h1>Kuasai Masa Depanmu Melalui Kreativitas</h1>
+                <p>Platform interaktif untuk mempelajari Kewirausahaan & Produk Kreatif (PKK) Kelas XI SMK secara mendalam dan terstruktur.</p>
+                <div class="hero-actions">
+                    <a href="modules/bab.html?id=kew_1" class="btn"><i class="fas fa-play"></i> Lanjutkan Belajar</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Progress Section -->
+        <section class="progress-section" id="progress">
+            <div class="section-header">
+                <h2>Ringkasan Belajar</h2>
+                <p>Pantau pencapaianmu sejauh ini</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(30, 58, 138, 0.1); color: var(--primary-color);">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="stat-bab-done">0</h3>
+                        <p>Bab Selesai</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--secondary-color);">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="stat-best-score">0%</h3>
+                        <p>Akurasi Latihan Terbaik</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-container-flex">
+                <!-- Sisi Kanan: Informasi/Sejarah -->
+                <div class="right-column-content">
+                    <div class="info-wrapper">
+                        <h3>Wawasan Kewirausahaan</h3>
+                        <div id="wawasanContent"></div>
+                    </div>
+                    <!-- NEW: Berita Kewirausahaan -->
+                    <div class="news-wrapper">
+                        <h3>Berita Kewirausahaan</h3>
+                        <div id="newsContent"></div>
+                        <a href="https://www.google.com/search?q=berita+kewirausahaan+terbaru" target="_blank" class="btn-more" style="margin-top: 1rem; width: auto; display: inline-flex;">
+                            Lihat Berita Lainnya <i class="fas fa-external-link-alt" style="margin-left: 8px;"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Motivational Quote -->
+            <div class="quote-box">
+                <i class="fas fa-quote-left"></i>
+                <p id="dailyQuote">"Cara terbaik untuk memprediksi masa depan adalah dengan menciptakannya."</p>
+                <span class="quote-author">- Peter Drucker</span>
+            </div>
+        </section>
+
+        <!-- Learning Roadmap Section -->
+        <section class="roadmap-section reveal">
+            <div class="section-header">
+                <h2>Alur Sukses Belajar</h2>
+                <p>Ikuti langkah-langkah ini untuk menguasai kompetensi PKWU</p>
+            </div>
+            <div class="roadmap-container">
+                <div class="roadmap-step">
+                    <div class="step-icon"><i class="fas fa-seedling"></i></div>
+                    <h3>Tanamkan Mindset</h3>
+                    <p>Membangun mentalitas wirausaha yang tangguh.</p>
+                </div>
+                <div class="roadmap-step">
+                    <div class="step-icon"><i class="fas fa-magnifying-glass-chart"></i></div>
+                    <h3>Analisis Pasar</h3>
+                    <p>Melihat peluang dan menganalisis SWOT.</p>
+                </div>
+                <div class="roadmap-step">
+                    <div class="step-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h3>Ide & Prototipe</h3>
+                    <p>Menciptakan desain dan contoh produk awal.</p>
+                </div>
+                <div class="roadmap-step">
+                    <div class="step-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Strategi Bisnis</h3>
+                    <p>Merencanakan pemasaran dan operasional.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips Grid Section -->
+        <section class="tips-section reveal">
+            <div class="section-header">
+                <h2>Tips Wirausaha Hari Ini</h2>
+                <p>Wawasan singkat untuk meningkatkan kreativitasmu</p>
+            </div>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <i class="fas fa-bolt"></i>
+                    <p id="tipText">Selalu catat ide yang muncul sekecil apapun itu.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-users"></i>
+                    <p>Networking adalah kunci dalam mengembangkan usaha.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about-section reveal">
+            <div class="section-header">
+                <h2>Tentang Platform Ini</h2>
+                <p>Membangun generasi wirausaha muda yang inovatif dan berdaya saing.</p>
+            </div>
+            <div class="about-content">
+                <p><strong>PKWU Interaktif</strong> hadir sebagai ekosistem pembelajaran digital yang dirancang khusus untuk membekali siswa-siswi Kelas XI SMK dengan kompetensi unggul di bidang Kewirausahaan dan Produk Kreatif. Kami mengintegrasikan materi komprehensif, simulasi kuis yang menantang, serta visualisasi edukatif guna menghadirkan pengalaman belajar yang dinamis dan relevan dengan kebutuhan industri masa kini.</p>
+                <p>Visi kami adalah mencetak generasi wirausahawan muda yang tidak hanya cerdas secara akademik, namun juga memiliki ketajaman dalam menganalisis peluang, keberanian mengambil risiko, serta inovasi dalam mengelola produksi. Mari melangkah bersama menuju kemandirian ekonomi dengan semangat kreativitas tanpa batas!</p>
+                
+                <div style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 2px solid #f1f5f9;">
+                    <p style="color: var(--primary-color); font-weight: 700; margin-bottom: 1rem;"><i class="fas fa-users-gear"></i> Tim Pengembang & Pemilik Platform:</p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                        <div style="font-size: 1rem;"><i class="fas fa-check-circle" style="color: var(--secondary-color); margin-right: 8px;"></i> Rendra Ardiyanto</div>
+                        <div style="font-size: 1rem;"><i class="fas fa-check-circle" style="color: var(--secondary-color); margin-right: 8px;"></i> M. Denis Albasith</div>
+                        <div style="font-size: 1rem; font-weight: 800; color: var(--primary-color);"><i class="fas fa-crown" style="color: #f59e0b; margin-right: 8px;"></i> Satryo Putra Pratama <small style="font-weight: 400; color: var(--text-muted);">(Owner)</small></div>
+                        <div style="font-size: 1rem;"><i class="fas fa-check-circle" style="color: var(--secondary-color); margin-right: 8px;"></i> Putra Rahma Dana</div>
+                        <div style="font-size: 1rem;"><i class="fas fa-check-circle" style="color: var(--secondary-color); margin-right: 8px;"></i> M. Rifqi Hanif</div>
+                        <div style="font-size: 1rem;"><i class="fas fa-check-circle" style="color: var(--secondary-color); margin-right: 8px;"></i> M. Syapatih Wildan Nero</div>
+                    </div>
+                </div>
+                
+                <p style="margin-top: 2rem; font-size: 0.9rem; color: var(--text-muted); text-align: center;">© 2024 Hak Cipta Dilindungi. Dikembangkan oleh Kelompok PKWU XI SMK sebagai media edukasi inovatif.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

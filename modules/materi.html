@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Pembelajaran - PKWU XI</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="module-header">
+            <a href="../index.html" class="btn-back">
+                <i class="fas fa-arrow-left"></i> Kembali ke Dashboard
+            </a>
+            <h1>Materi Pembelajaran PKWU & PKK</h1>
+            <p>Daftar materi lengkap Kewirausahaan dan Produk Kreatif Bab 1 - 5.</p>
+            <div class="search-container">
+                <i class="fas fa-search" style="position: absolute; left: 1.2rem; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
+                <input type="text" id="materiSearch" class="search-input" placeholder="Cari kata kunci materi (misal: SWOT, Kerajinan, BEP)...">
+            </div>
+        </header>
+
+        <div class="materi-layout">
+            <main class="module-body" style="width: 100%;">
+            <h2 class="section-title"><i class="fas fa-book-open"></i> Modul PKWU & PKK</h2>
+
+            <section class="content-card reveal" data-section="sem1_1">
+                <div class="card-icon-box"><i class="fas fa-rocket"></i></div>
+                <div class="card-meta">
+                    <span class="category-tag">Semester 1</span>
+                    <span class="reading-time"></span>
+                </div>
+                <div class="card-content-wrapper">
+                    <h2>Bab 1: Wirausaha</h2>
+                    <p>Memahami konsep, tujuan, manfaat, dan karakteristik seorang wirausaha.</p>
+                </div>
+                <div class="card-progress-wrapper"><div class="card-progress-fill"></div></div>
+                <a href="bab.html?id=sem1_1" class="btn-more">Buka Materi</a>
+            </section>
+
+            <section class="content-card reveal" data-section="sem1_2">
+                <div class="card-icon-box"><i class="fas fa-lightbulb"></i></div>
+                <div class="card-meta">
+                    <span class="category-tag">Semester 1</span>
+                    <span class="reading-time"></span>
+                </div>
+                <div class="card-content-wrapper">
+                    <h2>Bab 2: Peluang Usaha</h2>
+                    <p>Menganalisis jenis-jenis usaha dan metode identifikasi peluang (SWOT, 5W1H).</p>
+                </div>
+                <div class="card-progress-wrapper"><div class="card-progress-fill"></div></div>
+                <a href="bab.html?id=sem1_2" class="btn-more">Buka Materi</a>
+            </section>
+
+            <section class="content-card reveal" data-section="sem1_3">
+                <div class="card-icon-box"><i class="fas fa-palette"></i></div>
+                <div class="card-meta">
+                    <span class="category-tag">Semester 1</span>
+                    <span class="reading-time"></span>
+                </div>
+                <div class="card-content-wrapper">
+                    <h2>Bab 3: Konsep Desain & Kemasan Produk</h2>
+                    <p>Mempelajari prototipe, fungsi desain, serta jenis dan bahan kemasan produk.</p>
+                </div>
+                <div class="card-progress-wrapper"><div class="card-progress-fill"></div></div>
+                <a href="bab.html?id=sem1_3" class="btn-more">Buka Materi</a>
+            </section>
+
+            <section class="content-card reveal" data-section="sem2_1">
+                <div class="card-icon-box"><i class="fas fa-copyright"></i></div>
+                <div class="card-meta">
+                    <span class="category-tag">Semester 2</span>
+                    <span class="reading-time"></span>
+                </div>
+                <div class="card-content-wrapper">
+                    <h2>Bab 1: Hak Kekayaan Intelektual (HAKI)</h2>
+                    <p>Memahami pengertian, prinsip, dan klasifikasi HAKI (Paten, Merek, Hak Cipta).</p>
+                </div>
+                <div class="card-progress-wrapper"><div class="card-progress-fill"></div></div>
+                <a href="bab.html?id=sem2_1" class="btn-more">Buka Materi</a>
+            </section>
+
+            <section class="content-card reveal" data-section="sem2_2">
+                <div class="card-icon-box"><i class="fas fa-cogs"></i></div>
+                <div class="card-meta">
+                    <span class="category-tag">Semester 2</span>
+                    <span class="reading-time"></span>
+                </div>
+                <div class="card-content-wrapper">
+                    <h2>Bab 2: Proses Kerja Prototype</h2>
+                    <p>Mengenal prototipe produk/jasa, faktor desain, dan alur pembuatan prototipe.</p>
+                </div>
+                <div class="card-progress-wrapper"><div class="card-progress-fill"></div></div>
+                <a href="bab.html?id=sem2_2" class="btn-more">Buka Materi</a>
+            </section>
+
+            <!-- Quiz CTA -->
+            <div class="quiz-cta-container reveal" style="grid-column: 1 / -1;">
+                <div class="quiz-cta">
+                    <h3>Siap Menguji Pengetahuan Anda?</h3>
+                    <p>Setelah membaca semua materi, Anda bisa mencoba kuis interaktif.</p>
+                    <a href="../quiz.html" class="btn-quiz-start">
+                        <i class="fas fa-pencil-alt"></i> Mulai Kuis Sekarang
+                    </a>
+                </div>
+            </div>
+            </main>
+        </div>
+    </div>
+
+    <button id="scrollToTop" class="scroll-to-top" title="Kembali ke atas" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="../script.js"></script>
+</body>
+</html>

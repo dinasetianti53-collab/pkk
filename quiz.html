@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Interaktif PKWU XI - Tantangan Masa Depan</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <main class="main-content quiz-full-width-content">
+        <!-- Dekorasi Latar Belakang -->
+        <div class="quiz-bg-decor">
+            <div class="blob"></div>
+            <div class="blob"></div>
+            <div class="blob"></div>
+            <div class="blob"></div>
+            <div class="quiz-grid-overlay"></div>
+        </div>
+
+        <header class="header quiz-header-premium">
+            <div class="header-titles">
+                <h1><i class="fas fa-pen-nib"></i> Latihan Soal Mandiri</h1>
+                <p>Asah kemampuan dan perdalam pemahaman materimu di sini.</p>
+            </div>
+            <div class="quiz-stats" id="headerStats" style="display: none;">
+                <div class="stat-item score-stat"><i class="fas fa-bullseye"></i> Progres: <span id="score">0</span>/<span class="total-q">10</span></div>
+                <div class="stat-item timer-stat"><i class="fas fa-stopwatch"></i> <span id="timer">10:00</span></div>
+            </div>
+        </header>
+
+        <section class="quiz-container">
+            <!-- Halaman Intro Sebelum Kuis -->
+            <div class="quiz-intro-card" id="quizIntro">
+                <div class="intro-icon floating"><i class="fas fa-graduation-cap"></i></div>
+                <h2>Mari Berlatih!</h2>
+                <p class="intro-desc">Latihan ini dirancang untuk membantu kamu mengevaluasi sejauh mana pemahamanmu mengenai materi Semester 1 & 2.</p>
+                
+                <div class="quiz-rules">
+                    <div class="rule-item"><i class="fas fa-list-ol"></i> <span>10 Pertanyaan Pilihan Ganda</span></div>
+                    <div class="rule-item"><i class="fas fa-hourglass-half"></i> <span>Durasi Latihan: 10 Menit</span></div>
+                    <div class="rule-item"><i class="fas fa-award"></i> <span>Minimal 80% untuk Sertifikat</span></div>
+                </div>
+
+                <div class="best-score-box">
+                    <p>Pencapaian Tertinggi: <strong id="bestScoreIntro">0%</strong></p>
+                </div>
+
+                <button class="btn btn-start-quiz pulse-animation" onclick="startQuiz()">Mulai Latihan <i class="fas fa-chevron-right"></i></button>
+                <button class="btn secondary" style="width: 100%; margin-top: 1rem;" onclick="goHome()">Kembali ke Beranda <i class="fas fa-home"></i></button>
+            </div>
+
+            <div class="question-card" id="questionCard" style="display: none;">
+                <div class="inner-progress">
+                    <div class="inner-bar" id="innerBar"></div>
+                </div>
+                <div class="question-badge">Soal ke-<span id="qNumber">1</span></div>
+                <h3 id="questionText"></h3>
+                <div id="options" class="options-grid"></div>
+            </div>
+            
+            <div class="result-modal" id="resultModal" style="display:none;">
+                <div class="result-content">
+                    <div class="confetti-placeholder"></div>
+                    <i class="fas fa-trophy result-icon"></i>
+                    <h2>Evaluasi Latihan</h2>
+                    <div class="final-score">Akurasi: <span id="finalScore">0</span>%</div>
+                    <div class="quiz-summary">
+                        <div class="summary-item correct-count"><i class="fas fa-check"></i> Benar: <span id="correctCount">0</span></div>
+                        <div class="summary-item wrong-count"><i class="fas fa-times"></i> Salah: <span id="wrongCount">0</span></div>
+                    </div>
+                    <div class="feedback" id="quizFeedback"></div>
+                    <hr style="width: 100%; margin: 2rem 0; border: 0; border-top: 1px solid #eee;">
+                    <div id="reviewSection" class="review-list"></div>
+                    <div class="result-actions">
+                        <button class="btn certificate-btn" id="certBtn" style="display:none;" onclick="showCertPrompt()"><i class="fas fa-certificate"></i> Unduh Sertifikat</button>
+                        <button class="btn" onclick="restartQuiz()"><i class="fas fa-redo"></i> Ulangi Latihan</button>
+                        <button class="btn" onclick="goHome()">Kembali ke Beranda</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Efek Suara -->
+    <audio id="correctSound" src="https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3" preload="auto"></audio>
+    <audio id="wrongSound" src="https://assets.mixkit.co/active_storage/sfx/2003/2003-preview.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+    <script>
+        let shuffledQuestions, currentQ, score, timeLeft, userAnswers, timerInterval;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Inisialisasi tampilan intro
+            const bestScore = (typeof progressData !== 'undefined') ? (progressData.quiz || 0) : 0;
+            document.getElementById('bestScoreIntro').textContent = bestScore + '%';
+            
+            // Update total soal di UI
+            document.querySelectorAll('.total-q').forEach(el => el.textContent = questions.length);
+            document.getElementById('questionCard').style.display = 'none';
+        });
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function startQuiz() {
+            shuffledQuestions = shuffleArray([...questions]);
+            currentQ = 0;
+            score = 0;
+            timeLeft = 600;
+            userAnswers = [];
+            
+            // Sembunyikan Intro, Tampilkan Soal dan Statistik Header
+            document.getElementById('quizIntro').style.display = 'none';
+            document.getElementById('headerStats').style.display = 'flex';
+            document.getElementById('questionCard').style.display = 'block';
+            
+            document.getElementById('resultModal').style.display = 'none';
+            document.getElementById('certBtn').style.display = 'none';
+            if (timerInterval) clearInterval(timerInterval);
+            
+            // Update total soal di UI
+            document.querySelectorAll('.total-q').forEach(el => el.textContent = questions.length);
+            
+            showQuestion();
+            startTimer();
+        }
+
+        function showQuestion() {
+            const q = shuffledQuestions[currentQ];
+            
+            // Update progress bar
+            document.getElementById('innerBar').style.width = ((currentQ) / shuffledQuestions.length * 100) + '%';
+            
+            document.getElementById('qNumber').textContent = currentQ + 1;
+            document.getElementById('questionText').textContent = q.q;
+            
+            const options = document.getElementById('options');
+            options.innerHTML = '';
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = opt;
+                btn.onclick = () => selectAnswer(i);
+                options.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(selected) {
+            userAnswers[currentQ] = selected;
+            const correct = shuffledQuestions[currentQ].ans === selected;
+
+            // Putar Efek Suara
+            const sound = document.getElementById(correct ? 'correctSound' : 'wrongSound');
+            if (sound) {
+                sound.currentTime = 0; // Reset ke awal jika tombol diklik cepat
+                sound.play().catch(e => console.warn("Audio diblokir oleh browser:", e));
+            }
+
+            const options = document.querySelectorAll('.option-btn');
+            options.forEach((btn, i) => {
+                btn.disabled = true;
+                if (i === shuffledQuestions[currentQ].ans) btn.classList.add('correct');
+                if (i === selected && i !== shuffledQuestions[currentQ].ans) btn.classList.add('wrong');
+            });
+            
+            if (correct) score++;
+
+            // Otomatis pindah ke soal berikutnya setelah 1 detik
+            setTimeout(() => {
+                nextQuestion();
+            }, 1000);
+        }
+
+        function nextQuestion() {
+            currentQ++;
+            if (currentQ < shuffledQuestions.length) {
+                showQuestion();
+            } else {
+                endQuiz();
+            }
+        }
+
+        function endQuiz() {
+            const finalScore = Math.round((score / shuffledQuestions.length) * 100);
+            
+            // Simpan ke progressData (menggunakan variabel dari script.js)
+            if (typeof progressData !== 'undefined') {
+                progressData.quiz = Math.max(progressData.quiz, finalScore);
+                saveProgress();
+            }
+
+            document.getElementById('finalScore').textContent = finalScore;
+            document.getElementById('resultModal').style.display = 'flex';
+            document.getElementById('score').textContent = score;
+            document.getElementById('correctCount').textContent = score;
+            document.getElementById('wrongCount').textContent = shuffledQuestions.length - score;
+            
+            // Feedback dinamis
+            let feedbackText = "";
+            if (finalScore >= 90) feedbackText = "Luar Biasa! Kamu adalah Wirausahawan Sejati! 🚀";
+            else if (finalScore >= 70) feedbackText = "Bagus! Kamu memahami materi dengan baik. 👍";
+            else feedbackText = "Terus belajar ya! Kamu pasti bisa lebih baik. 📚";
+            document.getElementById('quizFeedback').innerText = feedbackText;
+
+            // Tampilkan tombol sertifikat jika nilai >= 80
+            if (finalScore >= 80) {
+                document.getElementById('certBtn').style.display = 'inline-block';
+            } else {
+                document.getElementById('certBtn').style.display = 'none';
+            }
+
+            // Tampilkan Review Soal
+            showReview();
+        }
+
+        function showReview() {
+            const reviewDiv = document.getElementById('reviewSection');
+            reviewDiv.innerHTML = "<h3>Review Jawaban:</h3>";
+            shuffledQuestions.forEach((q, i) => {
+                const item = document.createElement('div');
+                item.className = 'review-item ' + (userAnswers[i] === q.ans ? 'correct-review' : 'wrong-review');
+                item.innerHTML = `
+                    <p><strong>Soal ${i+1}:</strong> ${q.q}</p>
+                    <p>Jawaban Kamu: ${q.options[userAnswers[i]] || 'Tidak dijawab'}</p>
+                    ${userAnswers[i] !== q.ans ? `<p class="correct-text">Seharusnya: ${q.options[q.ans]}</p>` : ''}
+                    <div class="explanation-text">
+                        <i class="fas fa-info-circle"></i> <strong>Penjelasan:</strong> ${q.explanation}
+                    </div>
+                `;
+                reviewDiv.appendChild(item);
+            });
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    endQuiz();
+                    return;
+                }
+                const mins = Math.floor(timeLeft / 60);
+                const secs = timeLeft % 60;
+                document.getElementById('timer').textContent = `${mins}:${secs.toString().padStart(2,'0')}`;
+            }, 1000);
+        }
+
+        function restartQuiz() {
+            startQuiz();
+        }
+
+        function goHome() {
+            window.location.href = 'index.html';
+        }
+
+        function showCertPrompt() {
+            const name = prompt("Masukkan Nama Lengkap Anda untuk Sertifikat:");
+            if (name) {
+                generateCertificate(name);
+            }
+        }
+
+        function generateCertificate(name) {
+            const finalScore = document.getElementById('finalScore').textContent;
+            const date = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+            
+            const certWindow = window.open('', '_blank');
+            certWindow.document.write(`
+                <html>
+                <head>
+                    <title>Sertifikat PKWU - ${name}</title>
+                    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+                    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+                    <style>
+                        body { font-family: 'Inter', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #f1f5f9; }
+                        .certificate { width: 800px; padding: 50px; border: 15px solid #1e3a8a; background: white; position: relative; text-align: center; box-shadow: 0 0 50px rgba(0,0,0,0.1); }
+                        .certificate::after { content: ''; position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px; border: 2px solid #10b981; pointer-events: none; }
+                        h1 { color: #1e3a8a; font-size: 3rem; margin-bottom: 0; }
+                        p { font-size: 1.2rem; color: #64748b; }
+                        .name { font-size: 2.5rem; font-weight: 700; color: #10b981; margin: 20px 0; border-bottom: 2px solid #e2e8f0; display: inline-block; padding: 0 50px; }
+                        .details { margin-top: 50px; display: flex; justify-content: space-around; }
+                        .detail-item strong { display: block; color: #1e3a8a; font-size: 1.5rem; }
+                        .stamp { position: absolute; bottom: 50px; right: 50px; opacity: 0.1; font-size: 8rem; color: #1e3a8a; pointer-events: none; transform: rotate(-15deg); }
+                        .no-print { margin-top: 50px; padding: 12px 25px; background: #10b981; color: white; border: none; border-radius: 50px; cursor: pointer; font-weight: 700; font-family: 'Inter'; transition: 0.3s; }
+                        .no-print:hover { background: #059669; transform: scale(1.05); }
+                        @media print { .no-print { display: none; } body { background: white; } .certificate { box-shadow: none; border-width: 10px; width: 100%; height: auto; } }
+                    </style>
+                </head>
+                <body>
+                    <div class="certificate">
+                        <h1>SERTIFIKAT PRESTASI</h1>
+                        <p>Diberikan kepada:</p>
+                        <div class="name">${name}</div>
+                        <p>Atas keberhasilannya menyelesaikan Kuis Interaktif PKWU Kelas XI SMK dengan hasil yang sangat memuaskan.</p>
+                        <div class="details"><div class="detail-item"><p>Skor</p><strong>${finalScore}%</strong></div><div class="detail-item"><p>Tanggal</p><strong>${date}</strong></div></div>
+                        <div class="stamp"><i class="fas fa-award"></i></div>
+                        <button class="no-print" onclick="window.print()">Cetak Sertifikat</button>
+                    </div>
+                </body>
+                </html>
+            `);
+            certWindow.document.close();
+        }
+    </script>
+</body>
+</html>
